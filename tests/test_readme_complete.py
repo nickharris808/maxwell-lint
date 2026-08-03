@@ -11,6 +11,7 @@ separately, by the guards that re-run the transcripts and diff them.
 """
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 
@@ -63,4 +64,49 @@ def test_the_scope_section_says_what_this_does_not_prove() -> None:
     body = m.group(1).lower()
     assert re.search(r"\bnot\b|never|does not", body), (
         "the scope section states no limitation, which is not a scope section"
+    )
+
+
+def test_the_tests_badge_matches_the_number_of_tests_that_actually_exist() -> None:
+    """A hardcoded `tests-N collected` badge is decorative unless something checks it.
+
+    This badge is the one number on the page a reader cannot verify by looking,
+    so it is the one most likely to rot. Collect the suite in a subprocess and
+    compare. If collection itself fails we skip rather than fail: a broken
+    environment is not evidence that the badge is wrong.
+    """
+    import subprocess
+    import sys
+
+    m = re.search(r"tests-(\d+)%20collected", README)
+    if not m:
+        return  # this card carries no tests badge
+    claimed = int(m.group(1))
+
+    proc = subprocess.run(
+        [sys.executable, "-m", "pytest", "tests/", "--collect-only", "-q"],
+        cwd=HERE,
+        capture_output=True,
+        text=True,
+        # Inherit the environment and override one key. A stripped env drops
+        # SYSTEMROOT on Windows, where CPython needs it to initialise sockets,
+        # so the subprocess would die there and take CI with it.
+        env={
+            **{k: v for k, v in os.environ.items()
+               if k not in ("PYTEST_ADDOPTS", "PYTEST_PLUGINS")},
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        },
+    )
+    # Deliberately not a skip. A gate that goes green when it cannot run is
+    # the same decoration as a hardcoded number, so a broken collection is a
+    # failure here rather than a shrug.
+    assert proc.returncode == 0, (
+        f"could not collect the suite to check the badge:\n{proc.stdout}\n{proc.stderr}"
+    )
+    got = re.search(r"^(\d+) tests? collected", proc.stdout, re.M)
+    assert got, f"could not parse a collected count from:\n{proc.stdout}"
+    actual = int(got.group(1))
+    assert claimed == actual, (
+        f"README badge claims {claimed} tests, pytest collects {actual}. "
+        f"Regenerate the badge rather than editing it by hand."
     )
