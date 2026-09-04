@@ -311,7 +311,7 @@ wrong; none can tell you one is right.
 |---|---|
 | [`sparam-lint`](https://github.com/nickharris808/sparam-lint) | Is an S-parameter model physically possible? Five laws + a negative control. |
 | [`maxwell-lint`](https://github.com/nickharris808/maxwell-lint) ← you are here | Does a coupling extractor predict impossible physics? Screening ceiling k ≤ 1. |
-| [`abstain-bench`](https://github.com/nickharris808/abstain-bench) | Does a model know when to shut up? Abstention recall, never pooled with accuracy. |
+| [`envelope-abstain`](https://github.com/chipletos/envelope-abstain) | Does a model know when to shut up? Abstention recall, never pooled with accuracy. |
 | [`sparam-conformance`](https://huggingface.co/datasets/nickh007/sparam-conformance) | 11 labelled networks with verified ground truth. Grades the graders. |
 | [`screening-ceiling`](https://huggingface.co/datasets/nickh007/screening-ceiling) | A certified impossibility result + 27 counterexamples. Zero-dependency verifier. |
 | [`physics-lint-action`](https://github.com/nickharris808/physics-lint-action) | The same checks, in your CI. |
