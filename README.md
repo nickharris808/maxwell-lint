@@ -28,7 +28,8 @@ pip install git+https://github.com/nickharris808/maxwell-lint.git
 maxwell-lint check --extractor mypackage.extract:coupling_matrix
 ```
 
-> **Not yet on PyPI.** `pip install maxwell-lint` is the intended install once published; until then use the source install above.
+> **Not yet on PyPI.** Do not run `pip install maxwell-lint`:
+> this project has not published that name. Instead, use the source install above.
 
 ## 30-second quickstart
 
@@ -311,7 +312,6 @@ wrong; none can tell you one is right.
 |---|---|
 | [`sparam-lint`](https://github.com/nickharris808/sparam-lint) | Is an S-parameter model physically possible? Five laws + a negative control. |
 | [`maxwell-lint`](https://github.com/nickharris808/maxwell-lint) ← you are here | Does a coupling extractor predict impossible physics? Screening ceiling k ≤ 1. |
-| [`envelope-abstain`](https://github.com/chipletos/envelope-abstain) | Does a model know when to shut up? Abstention recall, never pooled with accuracy. |
 | [`sparam-conformance`](https://huggingface.co/datasets/nickh007/sparam-conformance) | 11 labelled networks with verified ground truth. Grades the graders. |
 | [`screening-ceiling`](https://huggingface.co/datasets/nickh007/screening-ceiling) | A certified impossibility result + 27 counterexamples. Zero-dependency verifier. |
 | [`physics-lint-action`](https://github.com/nickharris808/physics-lint-action) | The same checks, in your CI. |
